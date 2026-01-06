@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord Admin - Passion Sable</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <a href="index.html" class="logo">Passion Sable</a>
+                <button id="logout-btn" class="btn btn-secondary">Se déconnecter</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 id="welcome-message"></h1>
+        <p>C'est depuis ici que vous pouvez gérer vos œuvres.</p>
+
+        <div class="dashboard-actions">
+            <a href="ajouter-oeuvre.html" class="btn">Ajouter une œuvre</a>
+        </div>
+
+        <h2>Gérer les œuvres</h2>
+        <table id="table-oeuvres-admin" class="table-oeuvres">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Nom</th>
+                    <th>Taille</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Les lignes seront insérées par JavaScript -->
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <p>&copy; 2025 Passion Sable. Tous droits réservés.</p>
+                    <div class="footer-links">
+                        <a href="mentions-legales.html">Mentions Légales</a>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <!-- REMPLACEZ LES INFORMATIONS ENTRE CROCHETS [] -->
+                    <p><a href="mailto:passion-sable@hotmail.com">✉ passion-sable@hotmail.com</a></p>
+                    <p><a href="tel:+337 50 85 41 44 ">☎ 07 50 85 41 44 </a></p>
+                    <div class="footer-socials">
+                        <!-- Remplacez les "#" par les vrais liens vers vos profils -->
+                        <a href="https://www.instagram.com/passionsable/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.facebook.com/share/17Y29Wk6ks/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une œuvre - Passion Sable</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <a href="index.html" class="logo">Passion Sable</a>
+                <a href="dashboard.html" class="btn btn-secondary">Retour au tableau de bord</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="admin-container">
+            <h2>Ajouter une œuvre</h2>
+            <form id="form-oeuvre">
+                <div class="form-group">
+                    <label for="nom-oeuvre">Nom de l'œuvre *</label>
+                    <input type="text" id="nom-oeuvre" name="nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Photo de l'œuvre *</label>
+                    <div id="image-upload-container">
+                        <div id="drop-zone">
+                            <p>Glissez-déposez une image ici ou</p>
+                            <input type="file" id="image-oeuvre" name="image" accept="image/*" required>
+                            <button type="button" id="file-select-btn" class="btn btn-secondary">Choisir un fichier</button>
+                        </div>
+                        <div id="image-preview-container" style="display: none;">
+                            <img id="image-preview" src="" alt="Aperçu de l'œuvre">
+                            <button type="button" id="remove-image-btn" class="btn btn-secondary">Supprimer l'image</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description-oeuvre">Description</label>
+                    <textarea id="description-oeuvre" name="description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="taille-oeuvre">Taille</label>
+                    <input type="text" id="taille-oeuvre" name="taille" placeholder="ex: 40x60 cm">
+                </div>
+                <div class="form-group">
+                    <label for="technique-oeuvre">Technique / Matériaux</label>
+                    <input type="text" id="technique-oeuvre" name="technique" placeholder="ex: Sable coloré sur toile">
+                </div>
+                <div class="form-group">
+                    <label for="statut-oeuvre">Statut</label>
+                    <select id="statut-oeuvre" name="statut">
+                        <option value="Disponible">Disponible</option>
+                        <option value="Vendue">Vendue</option>
+                        <option value="Sur commande">Sur commande</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Enregistrer l'œuvre</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Passion Sable. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropZone = document.getElementById('drop-zone');
+            const fileInput = document.getElementById('image-oeuvre');
+            const fileSelectBtn = document.getElementById('file-select-btn');
+            const imagePreviewContainer = document.getElementById('image-preview-container');
+            const imagePreview = document.getElementById('image-preview');
+            const removeImageBtn = document.getElementById('remove-image-btn');
+            const form = document.getElementById('form-oeuvre');
+
+            // --- Gestion de l'upload d'image ---
+
+            // Ouvre le sélecteur de fichiers quand on clique sur le bouton
+            fileSelectBtn.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            // Gère le changement de fichier (quand un fichier est sélectionné)
+            fileInput.addEventListener('change', handleFileSelect);
+
+            // Gère le glisser-déposer
+            dropZone.addEventListener('dragover', (event) => {
+                event.preventDefault();
+                dropZone.style.borderColor = 'var(--primary-color)';
+            });
+
+            dropZone.addEventListener('dragleave', (event) => {
+                event.preventDefault();
+                dropZone.style.borderColor = '#ccc';
+            });
+
+            dropZone.addEventListener('drop', (event) => {
+                event.preventDefault();
+                dropZone.style.borderColor = '#ccc';
+                const files = event.dataTransfer.files;
+                if (files.length > 0) {
+                    fileInput.files = files; // Associe le fichier glissé à l'input
+                    handleFileSelect({ target: { files } });
+                }
+            });
+            
+            // Affiche l'aperçu de l'image
+            function handleFileSelect(event) {
+                const file = event.target.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        imagePreview.src = e.target.result;
+                        imagePreviewContainer.style.display = 'block';
+                        dropZone.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            // Supprime l'image et réinitialise le formulaire
+            removeImageBtn.addEventListener('click', () => {
+                imagePreview.src = '';
+                imagePreviewContainer.style.display = 'none';
+                dropZone.style.display = 'block';
+                fileInput.value = ''; // Réinitialise l'input file
+            });
+
+            // --- Gestion de la soumission du formulaire ---
+            form.addEventListener('submit', (event) => {
+                // Si on est en mode modification, le script principal gère.
+                // Sinon, on s'assure qu'une image a bien été fournie pour un ajout.
+                if (!form.dataset.editIndex && fileInput.files.length === 0) {
+                    event.preventDefault();
+                    alert('Veuillez ajouter une photo pour l\'œuvre.');
+                    return;
+                }
+                // Le reste est géré par le script principal (script.js)
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
